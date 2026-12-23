@@ -2,9 +2,13 @@
 
 import { useRef, useState } from "react";
 import styles from "./ContactModal.module.css";
+import { Turnstile } from "@marsidev/react-turnstile";
 
 export default function ContactModal() {
   const dialogRef = useRef(null);
+  // Turnstile for anti bot security
+  const turnstileRef = useRef(null);
+  const [turnstileToken, setTurnstileToken] = useState("");
 
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
@@ -30,6 +34,12 @@ export default function ContactModal() {
   async function handleSubmit(event) {
     event.preventDefault();
 
+    if (!turnstileToken) {
+      setStatus("error");
+      setError("Please wait for the verification to finish, then try again.");
+      return;
+    }
+
     const form = event.currentTarget;
     const formData = new FormData(form);
 
@@ -38,6 +48,7 @@ export default function ContactModal() {
       email: formData.get("email"),
       message: formData.get("message"),
       company: formData.get("company"),
+      turnstileToken, // include turnstile token as part of the JSON
     };
 
     setStatus("sending");
@@ -65,6 +76,10 @@ export default function ContactModal() {
 
       setStatus("error");
       setError("Something went wrong. Please try again.");
+    } finally {
+      // Tokens are single use, so get a fresh one for the next attempt
+      setTurnstileToken("");
+      turnstileRef.current?.reset();
     }
   }
 
@@ -168,11 +183,17 @@ export default function ContactModal() {
                     <p className={styles.error}>{error}</p>
                   )}
                 </div>
+                <Turnstile
+                  ref={turnstileRef}
+                  siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
+                  onSuccess={setTurnstileToken}
+                  onExpire={() => setTurnstileToken("")}
+                />
 
                 <button
                   type="submit"
                   className="btn"
-                  disabled={status === "sending"}
+                  disabled={!turnstileToken || status === "sending"}
                 >
                   {status === "sending" ? (
                     "Sending..."
