@@ -34,7 +34,14 @@
     ],
     "filename": "Badly_Drawn_Boy__The_Shining_(Live_&_Acoustic)__[Engineer,Mixer].webp"
   },
-
+  {
+    "artist": "Big Thief",
+    "release": "Live Archive (ongoing)",
+    "roles": [
+      "Mixer"
+    ],
+    "filename": "Big_Thief__Live_Archive_(ongoing)__[Mixer].webp"
+  },
   {
     "artist": "Big Thief",
     "release": "Outdoor Acoustic Live Session",
@@ -43,7 +50,7 @@
     ],
     "filename": "Big_Thief__Outdoor_Acoustic_Live_Session__[Mixer].webp"
   },
-   {
+  {
     "artist": "caroline",
     "release": "caroline 2 - Total Euphoria",
     "roles": [
@@ -189,6 +196,25 @@
       "Mixer"
     ],
     "filename": "Ex:Re__Ex:Re__[Producer,Drums,Mixer].webp"
+  },
+  {
+    "artist": "Ex:Re",
+    "release": "Live at 4AD Studio",
+    "roles": [
+      "Drums",
+      "Mixer"
+    ],
+    "filename": "Ex:Re__Live_at_4AD_Studio __[Drums,Mixer].webp"
+  },
+  {
+    "artist": "Ex:Re",
+    "release": "Save As",
+    "roles": [
+      "Producer",
+      "Drums",
+      "Mixer"
+    ],
+    "filename": "Ex:Re__Save_As__[Producer,Drums,Mixer].webp"
   },
   {
     "artist": "Ex:Re",
@@ -434,5 +460,5 @@
     ],
     "filename": "Westerman__Your_Hero_Is_Not_Dead__[Drums,Engineer].webp"
   }
- 
+  
 ]
